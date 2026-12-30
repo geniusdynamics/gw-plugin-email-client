@@ -1,9 +1,9 @@
 /** The two ends of "Sign in with Microsoft". Both are page visits, so they answer with redirects, not JSON. */
 import { NextResponse } from "next/server";
-import { appGate } from "@mailflare/plugin-sdk/host/lib/apps/gate";
-import { getCurrentUser } from "@mailflare/plugin-sdk/host/lib/auth/cookies";
-import { expectedRequestOrigin } from "@mailflare/plugin-sdk/host/lib/auth/origin";
-import { getEnv } from "@mailflare/plugin-sdk/host/lib/cloudflare";
+import { appGate } from "@genius/workspace-plugin-sdk/host/lib/apps/gate";
+import { getCurrentUser } from "@genius/workspace-plugin-sdk/host/lib/auth/cookies";
+import { expectedRequestOrigin } from "@genius/workspace-plugin-sdk/host/lib/auth/origin";
+import { getEnv } from "@genius/workspace-plugin-sdk/host/lib/cloudflare";
 import { addMicrosoftAccount } from "../server/accounts";
 import { fillIdentity } from "../server/identity";
 import { authorizeUrl, newVerifier, redeemCode } from "../server/microsoft";

@@ -1,5 +1,5 @@
-import { buildMime, envelopeAddress } from "@mailflare/plugin-sdk/mime";
-import type { OutboundProviderMessage } from "@mailflare/plugin-sdk/mail";
+import { buildMime, envelopeAddress } from "@genius/workspace-plugin-sdk/mime";
+import type { OutboundProviderMessage } from "@genius/workspace-plugin-sdk/mail";
 import { openAccount, smtpConfig, type Account } from "./connect";
 import { listFolders } from "./folders";
 import { quote } from "./imap";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Alert } from "@mailflare/plugin-sdk/ui";
+import { Alert } from "@genius/workspace-plugin-sdk/ui";
 import { OTHER_PROVIDER, PROVIDERS } from "../server/providers";
 import { AccountTypeSelect } from "./account-type-select";
 import { AddAccountForm } from "./add-account-form";

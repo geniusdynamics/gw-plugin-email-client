@@ -1,9 +1,9 @@
 /** What the system asks of this app (the `mail.accounts` register). */
 import { eq } from "drizzle-orm";
-import type { OutboundProviderMessage } from "@mailflare/plugin-sdk/mail";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { emailClientAccounts, emailClientMessages } from "@mailflare/plugin-sdk/host/db/schema";
-import { isMissingTableError } from "@mailflare/plugin-sdk/host/lib/database-errors";
+import type { OutboundProviderMessage } from "@genius/workspace-plugin-sdk/mail";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { emailClientAccounts, emailClientMessages } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { isMissingTableError } from "@genius/workspace-plugin-sdk/host/lib/database-errors";
 
 /** Before the app's migration has run there are no outside accounts, so every mailbox is an ordinary one. */
 async function orWithout<T>(work: () => Promise<T>, without: T): Promise<T> {

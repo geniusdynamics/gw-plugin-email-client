@@ -1,4 +1,4 @@
-import { definePlugin } from "@mailflare/plugin-sdk";
+import { definePlugin } from "@genius/workspace-plugin-sdk";
 
 function keyError(key: string | undefined): string | null {
 	if (!key) return "MAILFLARE_ENCRYPTION_KEY is not set";

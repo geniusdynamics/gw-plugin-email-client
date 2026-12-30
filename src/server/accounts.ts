@@ -1,11 +1,11 @@
 /** Adding, changing and removing accounts. A removal only touches this installation, never the server. */
 import { and, count, eq } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { domains, emailClientAccounts as accounts, emailClientMessages as map, mailboxes, messages, users } from "@mailflare/plugin-sdk/host/db/schema";
-import { avatarPreviewKeyFor } from "@mailflare/plugin-sdk/host/lib/avatar-images";
-import { EXTERNAL_ZONE_ID } from "@mailflare/plugin-sdk/host/lib/domains/external";
-import { deleteMessageWithObjects } from "@mailflare/plugin-sdk/host/lib/email/message-cleanup";
-import { newId } from "@mailflare/plugin-sdk/host/lib/ids";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { domains, emailClientAccounts as accounts, emailClientMessages as map, mailboxes, messages, users } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { avatarPreviewKeyFor } from "@genius/workspace-plugin-sdk/host/lib/avatar-images";
+import { EXTERNAL_ZONE_ID } from "@genius/workspace-plugin-sdk/host/lib/domains/external";
+import { deleteMessageWithObjects } from "@genius/workspace-plugin-sdk/host/lib/email/message-cleanup";
+import { newId } from "@genius/workspace-plugin-sdk/host/lib/ids";
 import { pictureKey } from "./identity";
 import { openAccount, secretContext, smtpConfig, type Account } from "./connect";
 import { checkEndpoint, findProvider, INTERVALS, OTHER_PROVIDER, type Endpoint } from "./providers";

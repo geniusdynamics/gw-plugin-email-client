@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Select, type SelectProps } from "@mailflare/plugin-sdk/ui";
+import { Select, type SelectProps } from "@genius/workspace-plugin-sdk/ui";
 import { useText } from "./api";
 
 /** Full width and as tall as the inputs under it: the label inside on the left, the chosen type on the right. */

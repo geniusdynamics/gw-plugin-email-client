@@ -1,12 +1,12 @@
 /** Turning server messages into local rows, and the folder bookkeeping around them. */
 import { and, eq, inArray } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { emailClientFolders, emailClientMessages, folders, messages } from "@mailflare/plugin-sdk/host/db/schema";
-import { getEmailAddress } from "@mailflare/plugin-sdk/host/lib/email/address";
-import { parseRawMime } from "@mailflare/plugin-sdk/host/lib/email/parse";
-import { resolveThreadId } from "@mailflare/plugin-sdk/host/lib/email/threading";
-import { newId } from "@mailflare/plugin-sdk/host/lib/ids";
-import { applyFolderLabel } from "@mailflare/plugin-sdk/host/lib/labels/service";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { emailClientFolders, emailClientMessages, folders, messages } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { getEmailAddress } from "@genius/workspace-plugin-sdk/host/lib/email/address";
+import { parseRawMime } from "@genius/workspace-plugin-sdk/host/lib/email/parse";
+import { resolveThreadId } from "@genius/workspace-plugin-sdk/host/lib/email/threading";
+import { newId } from "@genius/workspace-plugin-sdk/host/lib/ids";
+import { applyFolderLabel } from "@genius/workspace-plugin-sdk/host/lib/labels/service";
 import type { Account } from "./connect";
 import type { RemoteFolder, Role } from "./folders";
 import type { Imap } from "./imap";

@@ -1,4 +1,4 @@
-import { getPrimaryDomain } from "@mailflare/plugin-sdk/host/lib/user";
+import { getPrimaryDomain } from "@genius/workspace-plugin-sdk/host/lib/user";
 import { addAccount, toView } from "../server/accounts";
 import { fillIdentity } from "../server/identity";
 import { setupState } from "../server/missing";

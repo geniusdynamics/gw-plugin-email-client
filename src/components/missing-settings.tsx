@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert } from "@mailflare/plugin-sdk/ui";
+import { Alert } from "@genius/workspace-plugin-sdk/ui";
 import { useText } from "./api";
 
 export type Missing = "key" | "keyInvalid" | "database";

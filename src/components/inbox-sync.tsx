@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useMailSearch } from "@mailflare/plugin-sdk/host/components/mail-search/mail-search-context";
+import { useMailSearch } from "@genius/workspace-plugin-sdk/host/components/mail-search/mail-search-context";
 import { announceChange, call } from "./api";
 
 const EVERY_MS = 60_000;

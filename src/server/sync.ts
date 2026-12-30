@@ -1,8 +1,8 @@
 /** One account's round trip with its server, and who is due for one. */
 import { and, asc, desc, eq, inArray, isNull, lt, or } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { emailClientAccounts as accounts, emailClientFolders, emailClientMessages as map, messages } from "@mailflare/plugin-sdk/host/db/schema";
-import { isMissingTableError } from "@mailflare/plugin-sdk/host/lib/database-errors";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { emailClientAccounts as accounts, emailClientFolders, emailClientMessages as map, messages } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { isMissingTableError } from "@genius/workspace-plugin-sdk/host/lib/database-errors";
 import { loadBodies, PREFETCH } from "./bodies";
 import { openAccount, type Account } from "./connect";
 import { listFolders } from "./folders";

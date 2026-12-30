@@ -1,4 +1,4 @@
-import { apiFetch, translate, useLanguage } from "@mailflare/plugin-sdk/ui";
+import { apiFetch, translate, useLanguage } from "@genius/workspace-plugin-sdk/ui";
 import strings from "../strings.json";
 
 export function useText() {

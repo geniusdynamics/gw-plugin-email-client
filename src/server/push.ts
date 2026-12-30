@@ -1,7 +1,7 @@
 /** Local changes, sent to the server: read, star, move, delete for good. */
 import { and, eq, ne, or, sql } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { emailClientMessages as map, messages } from "@mailflare/plugin-sdk/host/db/schema";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { emailClientMessages as map, messages } from "@genius/workspace-plugin-sdk/host/db/schema";
 import type { Account } from "./connect";
 import type { RemoteFolder } from "./folders";
 import { quote, type Imap } from "./imap";

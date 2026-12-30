@@ -1,4 +1,4 @@
-import { isMissingTableError } from "@mailflare/plugin-sdk/host/lib/database-errors";
+import { isMissingTableError } from "@genius/workspace-plugin-sdk/host/lib/database-errors";
 import { listAccounts } from "./accounts";
 import type { Account } from "./connect";
 import { keyState } from "./secrets";

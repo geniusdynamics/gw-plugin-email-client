@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Alert, Button, Input, Label, Select, Spinner } from "@mailflare/plugin-sdk/ui";
+import { Alert, Button, Input, Label, Select, Spinner } from "@genius/workspace-plugin-sdk/ui";
 import { findProvider, OTHER_PROVIDER } from "../server/providers";
 import { call, useText } from "./api";
 

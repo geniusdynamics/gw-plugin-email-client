@@ -1,10 +1,10 @@
 /** Server changes, brought here. New mail first across all folders, then what disappeared, so a move is not a delete. */
 import { and, desc, eq, gt, inArray } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { emailClientFolders, emailClientMessages as map, messages } from "@mailflare/plugin-sdk/host/db/schema";
-import { buildNewMessageNotification } from "@mailflare/plugin-sdk/host/lib/email/inbound-notification";
-import { deleteMessageWithObjects } from "@mailflare/plugin-sdk/host/lib/email/message-cleanup";
-import { notifyUsersOfNewMessage } from "@mailflare/plugin-sdk/host/lib/realtime/utils";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { emailClientFolders, emailClientMessages as map, messages } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { buildNewMessageNotification } from "@genius/workspace-plugin-sdk/host/lib/email/inbound-notification";
+import { deleteMessageWithObjects } from "@genius/workspace-plugin-sdk/host/lib/email/message-cleanup";
+import { notifyUsersOfNewMessage } from "@genius/workspace-plugin-sdk/host/lib/realtime/utils";
 import type { Account } from "./connect";
 import type { RemoteFolder } from "./folders";
 import { quote, type Imap } from "./imap";

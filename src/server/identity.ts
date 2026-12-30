@@ -3,10 +3,10 @@
  * sent mail, and the picture is the address's Gravatar (as the desktop app does); without either, initials show.
  */
 import { and, desc, eq } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { mailboxes, messages } from "@mailflare/plugin-sdk/host/db/schema";
-import { avatarPreviewKeyFor } from "@mailflare/plugin-sdk/host/lib/avatar-images";
-import { getEmailAddress, getEmailDisplayName } from "@mailflare/plugin-sdk/host/lib/email/address";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { mailboxes, messages } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { avatarPreviewKeyFor } from "@genius/workspace-plugin-sdk/host/lib/avatar-images";
+import { getEmailAddress, getEmailDisplayName } from "@genius/workspace-plugin-sdk/host/lib/email/address";
 import type { Account } from "./connect";
 
 const MAX_PICTURE = 2 * 1024 * 1024;

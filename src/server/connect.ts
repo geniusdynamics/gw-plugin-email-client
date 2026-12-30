@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { emailClientAccounts } from "@mailflare/plugin-sdk/host/db/schema";
-import { openMailSocket } from "@mailflare/plugin-sdk/host/lib/mail-connectors/socket";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { emailClientAccounts } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { openMailSocket } from "@genius/workspace-plugin-sdk/host/lib/mail-connectors/socket";
 import { Imap } from "./imap";
 import { refreshAccess } from "./microsoft";
 import { findProvider } from "./providers";

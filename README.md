@@ -1,17 +1,19 @@
 # Email accounts (`email-client`)
 
-Add Gmail, Outlook or any IMAP/SMTP account to Mailflare and read, send, move and delete from the inbox.
-The provider's server is the source of truth; Mailflare keeps a partial copy in step with it.
+Add Gmail, Outlook or any IMAP/SMTP account to [Gen Workspace](https://github.com/geniusdynamics/gen-workspace) and read, send, move and delete from the inbox.
+The provider's server is the source of truth; Gen Workspace keeps a partial copy in step with it.
 
 ## Setup
 
 1. Set `MAILFLARE_ENCRYPTION_KEY` (16 characters or more) on the server. On Cloudflare: `npx wrangler secret put MAILFLARE_ENCRYPTION_KEY`.
-2. List the plugin in `mailflare.config.json`: `"email-client": "1.1.0"` (needs `app-email`), then build and deploy.
+2. On builds that use the verified Workspace source lock, select `email-client` in `mailflare.config.json` at the version in that build's lock (for example, `"email-client": "1.1.0"`). Keep `app-email` selected, then build and deploy. The [Gen Workspace Extensions catalog](https://github.com/geniusdynamics/gen-workspace-extensions) lists the reviewed source commit. Older tag-based builds still use their configured release sources; these snapshots have no release tags.
 3. Apply pending database migrations (Admin → Overview).
 4. In the account menu choose **Add another account**, pick the provider and sign in on the same screen with the
-   address and an app password. **Default (your domain)** is the normal Mailflare sign-in.
+   address and an app password. **Default (your domain)** is the normal Gen Workspace sign-in.
 
-An added account is one more inbox inside your Mailflare account.
+This source uses the private, host-provided `@genius/workspace-plugin-sdk`. Build it with a Gen Workspace checkout that supports that name. Older hosts that only resolve `@mailflare/plugin-sdk` need a compatible earlier snapshot. The SDK is bundled with the host.
+
+An added account is one more inbox inside your Gen Workspace account.
 
 Without a valid key the plugin stays off; Admin → System says why.
 
@@ -25,7 +27,7 @@ Lose or change the key and saved passwords cannot be read: remove each account a
 
 ## Folders and labels
 
-- Your own folders (Gmail labels) become Mailflare labels in the left menu, for the inbox you have open.
+- Your own folders (Gmail labels) become Gen Workspace labels in the left menu, for the inbox you have open.
 - Gmail's Important and Starred lists are not copied as labels (starred mail shows under Starred).
 - Adding or removing a label here does not change it at the provider.
 
@@ -37,7 +39,7 @@ Outlook signs in on Microsoft's page (no password is stored, only a token, encry
 ## Outlook setup
 
 1. In Microsoft Entra, register an app. Supported accounts: **organizational and personal**.
-2. Add the platform **Web** with redirect URI `https://<your Mailflare address>/api/email-client/oauth/microsoft/callback`.
+2. Add the platform **Web** with redirect URI `https://<your Gen Workspace address>/api/email-client/oauth/microsoft/callback`.
 3. Under API permissions add the delegated permissions `IMAP.AccessAsUser.All`, `SMTP.Send` and `offline_access`.
 4. Create a client secret, then set `COWORKINC_MICROSOFT_CLIENT_ID` and `COWORKINC_MICROSOFT_CLIENT_SECRET` on the server.
 
@@ -55,7 +57,7 @@ again with the same address. Microsoft 365 organizations may need admin consent 
 
 Changes made on the provider show up here: new mail, read and star state, moves and deletions.
 
-Not synced: drafts, snooze, Mailflare-only labels, rules, auto-reply, Mailflare's spam filter.
+Not synced: drafts, snooze, Gen Workspace-only labels, rules, auto-reply, and Gen Workspace's spam filter.
 
 ## How much is copied
 
@@ -76,9 +78,9 @@ Not synced: drafts, snooze, Mailflare-only labels, rules, auto-reply, Mailflare'
 - Only the person who added an account can read it. A Team admin who turns its mailbox into a shared inbox could too.
 - The password is stored encrypted (AES-256-GCM) and never shown again. Anyone who can read the server's
   environment and database can decrypt it.
-- One address can be added once per installation, and not on a domain Mailflare already manages.
+- One address can be added once per installation, and not on a domain Gen Workspace already manages.
 - One run checks the read and star state of up to 1,500 messages per folder; older ones are not refreshed.
-- **Remove** deletes only Mailflare's copy. Handing over or deleting a Mailflare user removes their added accounts.
+- **Remove** deletes only Gen Workspace's copy. Handing over or deleting a Gen Workspace user removes their added accounts.
 
 ## Code
 
@@ -89,5 +91,5 @@ Not synced: drafts, snooze, Mailflare-only labels, rules, auto-reply, Mailflare'
 | `src/components/` | Accounts screen, background refresh, provider picker |
 | `migrations/` | The three `email_client_*` tables |
 
-Mailflare itself provides: the tables in `src/db/schema`, the `mail.accounts` register (sending, opening, deleting),
+Gen Workspace itself provides: the tables in `src/db/schema`, the `mail.accounts` register (sending, opening, deleting),
 the thin files in `src/app`, and the placeholder "external" domain that stays off the Domains page.

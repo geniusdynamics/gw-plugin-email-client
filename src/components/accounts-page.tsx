@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Alert, Button, confirmDestructive, PageHeader, Panel, Select, Spinner } from "@mailflare/plugin-sdk/ui";
+import { Alert, Button, confirmDestructive, PageHeader, Panel, Select, Spinner } from "@genius/workspace-plugin-sdk/ui";
 import { INTERVALS, OTHER_PROVIDER, PROVIDERS } from "../server/providers";
 import type { AccountView } from "../server/accounts";
 import { AccountTypeSelect } from "./account-type-select";

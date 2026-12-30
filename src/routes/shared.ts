@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { appGate } from "@mailflare/plugin-sdk/host/lib/apps/gate";
-import { getCurrentUser } from "@mailflare/plugin-sdk/host/lib/auth/cookies";
-import { getEnv } from "@mailflare/plugin-sdk/host/lib/cloudflare";
+import { appGate } from "@genius/workspace-plugin-sdk/host/lib/apps/gate";
+import { getCurrentUser } from "@genius/workspace-plugin-sdk/host/lib/auth/cookies";
+import { getEnv } from "@genius/workspace-plugin-sdk/host/lib/cloudflare";
 import { AccountError, ownAccount } from "../server/accounts";
 import type { Account } from "../server/connect";
 

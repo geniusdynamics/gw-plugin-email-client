@@ -1,4 +1,4 @@
-import type { MailSocket } from "@mailflare/plugin-sdk/mail";
+import type { MailSocket } from "@genius/workspace-plugin-sdk/mail";
 import { xoauth2 } from "./imap";
 
 const TIMEOUT_MS = 60_000;

@@ -1,9 +1,9 @@
 /** Full text and attachments, fetched only when a message is opened (and ahead of time for the newest inbox mail). */
 import { and, desc, eq, inArray } from "drizzle-orm";
-import { getDb } from "@mailflare/plugin-sdk/host/db";
-import { emailClientAccounts, emailClientMessages as map, messages } from "@mailflare/plugin-sdk/host/db/schema";
-import { storeMessageAttachments } from "@mailflare/plugin-sdk/host/lib/email/attachments";
-import { buildSnippet, parseRawMime } from "@mailflare/plugin-sdk/host/lib/email/parse";
+import { getDb } from "@genius/workspace-plugin-sdk/host/db";
+import { emailClientAccounts, emailClientMessages as map, messages } from "@genius/workspace-plugin-sdk/host/db/schema";
+import { storeMessageAttachments } from "@genius/workspace-plugin-sdk/host/lib/email/attachments";
+import { buildSnippet, parseRawMime } from "@genius/workspace-plugin-sdk/host/lib/email/parse";
 import { openAccount, type Account } from "./connect";
 import { MAX_MESSAGE_BYTES, type Imap } from "./imap";
 
